@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PlanetController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -39,6 +40,7 @@ route::get('/planets/{planet}', function(string $planet){
 
 });
 
-
+Route::get('planetts', [PlanetController::class, 'index']);
+Route::get('/planetts/{planet}', [PlanetController::class, 'show']);
 
 ?>
